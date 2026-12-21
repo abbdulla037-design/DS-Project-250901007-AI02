@@ -1,13 +1,15 @@
+
 #include <iostream>
 #include "Transaction.cpp"
 #include "LinkedList.cpp"
 #include "DatasetGenerator.cpp"
-using namespace std;
 
+using namespace std;
 
 int main()
 {
     LinkedList list;
+    LinkedList secondList;
 
     int choice;
     int searchID;
@@ -23,8 +25,11 @@ int main()
         cout << "\n2. Search Transaction";
         cout << "\n3. Delete Transaction";
         cout << "\n4. Display Transactions";
-        cout << "\n5. Generate Dataset";
-        cout << "\n6. Load Dataset";
+        cout << "\n5. Generate Original Dataset";
+        cout << "\n6. Generate Second Dataset with Duplicates";
+        cout << "\n7. Load Original Dataset";
+        cout << "\n8. Load Second Dataset";
+        cout << "\n9. Detect Duplicates using Linked List";
         cout << "\n0. Exit";
         cout << "\nEnter choice: ";
 
@@ -83,12 +88,33 @@ int main()
             break;
 
         case 6:
-            cout << "\nLoading dataset...";
-
-            cout << "\nRecords loaded: "
-                 << loadDataset("../datasets/transactions.csv", list);
+            generateSecondDataset("../datasets/transactions2.csv", 100000);
             break;
 
+        case 7:
+    if (list.search(100001))
+        cout << "\nOriginal dataset may already be loaded.";
+    else
+        loadDataset("../datasets/transactions.csv", list);
+    break;
+
+case 8:
+    if (secondList.search(100001))
+        cout << "\nSecond dataset may already be loaded.";
+    else
+        loadDataset("../datasets/transactions2.csv", secondList);
+    break;
+     case 9:
+{
+    cout << "\nChecking for duplicate transactions...";
+
+    int duplicates = list.detectDuplicates(secondList);
+
+    cout << "\n\nTotal duplicate transactions found: "
+         << duplicates;
+
+    break;
+}
         case 0:
             cout << "\nExiting system...";
             break;

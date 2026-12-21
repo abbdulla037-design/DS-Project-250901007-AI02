@@ -124,4 +124,24 @@ public:
             temp = temp->next;
         }
     }
+    int detectDuplicates(LinkedList& secondList)
+{
+    int duplicates = 0;
+
+    ListNode* current = secondList.head;
+
+    while (current != NULL)
+    {
+        if (search(current->data.transactionID))
+        {
+            duplicates++;
+            cout << "\nDuplicate Transaction ID: "
+                 << current->data.transactionID;
+        }
+
+        current = current->next;
+    }
+
+    return duplicates;
+}
 };
