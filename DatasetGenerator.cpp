@@ -1,12 +1,19 @@
 
 #pragma once
+
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
 #include <ctime>
 #include <sstream>
 #include <chrono>
+#include <vector>
+#include <algorithm>
+#include <random>
+
 #include "LinkedList.cpp"
+#include "BST.cpp"
+#include "AVLTree.cpp"
 
 using namespace std;
 
@@ -180,4 +187,122 @@ int loadDataset(string filename, LinkedList& list)
     cout << "\nLoading time: " << timeTaken << " ms";
 
     return count;
+}
+
+int loadDataset(string filename, BST& tree)
+{
+    ifstream file(filename);
+
+    if (!file)
+    {
+        cout << "\nUnable to open dataset file.";
+        return -1;
+    }
+
+    string line;
+    getline(file, line);
+
+    vector<Transaction> records;
+
+    while (getline(file, line))
+    {
+        stringstream ss(line);
+        string transactionID, customerID, amount, status, date;
+
+        getline(ss, transactionID, ',');
+        getline(ss, customerID, ',');
+        getline(ss, amount, ',');
+        getline(ss, status, ',');
+        getline(ss, date);
+
+        Transaction t;
+
+        t.transactionID = stoi(transactionID);
+        t.customerID = stoi(customerID);
+        t.amount = stod(amount);
+        t.status = status;
+        t.date = date;
+
+        records.push_back(t);
+    }
+
+    file.close();
+
+    shuffle(records.begin(), records.end(),
+            default_random_engine(random_device{}()));
+
+    auto start = chrono::high_resolution_clock::now();
+
+    for (int i = 0; i < records.size(); i++)
+        tree.insert(records[i]);
+
+    auto end = chrono::high_resolution_clock::now();
+
+    double timeTaken =
+        chrono::duration<double, milli>(end - start).count();
+
+    cout << "\nDataset loaded into BST successfully!";
+    cout << "\nTotal records loaded: " << records.size();
+    cout << "\nBST insertion time: " << timeTaken << " ms";
+
+    return records.size();
+}
+
+int loadDataset(string filename, AVLTree& tree)
+{
+    ifstream file(filename);
+
+    if (!file)
+    {
+        cout << "\nUnable to open dataset file.";
+        return -1;
+    }
+
+    string line;
+    getline(file, line);
+
+    vector<Transaction> records;
+
+    while (getline(file, line))
+    {
+        stringstream ss(line);
+        string transactionID, customerID, amount, status, date;
+
+        getline(ss, transactionID, ',');
+        getline(ss, customerID, ',');
+        getline(ss, amount, ',');
+        getline(ss, status, ',');
+        getline(ss, date);
+
+        Transaction t;
+
+        t.transactionID = stoi(transactionID);
+        t.customerID = stoi(customerID);
+        t.amount = stod(amount);
+        t.status = status;
+        t.date = date;
+
+        records.push_back(t);
+    }
+
+    file.close();
+
+    shuffle(records.begin(), records.end(),
+            default_random_engine(random_device{}()));
+
+    auto start = chrono::high_resolution_clock::now();
+
+    for (int i = 0; i < records.size(); i++)
+        tree.insert(records[i]);
+
+    auto end = chrono::high_resolution_clock::now();
+
+    double timeTaken =
+        chrono::duration<double, milli>(end - start).count();
+
+    cout << "\nDataset loaded into AVL Tree successfully!";
+    cout << "\nTotal records loaded: " << records.size();
+    cout << "\nAVL insertion time: " << timeTaken << " ms";
+
+    return records.size();
 }

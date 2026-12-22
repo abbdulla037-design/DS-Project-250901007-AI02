@@ -18,22 +18,23 @@ private:
     ListNode* tail;
 
 public:
-~LinkedList()
-{
-    ListNode* temp;
-
-    while (head != NULL)
-    {
-        temp = head;
-        head = head->next;
-        delete temp;
-    }
-
-    tail = NULL;
-}
     LinkedList()
     {
         head = NULL;
+        tail = NULL;
+    }
+
+    ~LinkedList()
+    {
+        ListNode* temp;
+
+        while (head != NULL)
+        {
+            temp = head;
+            head = head->next;
+            delete temp;
+        }
+
         tail = NULL;
     }
 
@@ -124,24 +125,21 @@ public:
             temp = temp->next;
         }
     }
+
     int detectDuplicates(LinkedList& secondList)
-{
-    int duplicates = 0;
-
-    ListNode* current = secondList.head;
-
-    while (current != NULL)
     {
-        if (search(current->data.transactionID))
+        int duplicates = 0;
+
+        ListNode* current = secondList.head;
+
+        while (current != NULL)
         {
-            duplicates++;
-            cout << "\nDuplicate Transaction ID: "
-                 << current->data.transactionID;
+            if (search(current->data.transactionID))
+                duplicates++;
+
+            current = current->next;
         }
 
-        current = current->next;
+        return duplicates;
     }
-
-    return duplicates;
-}
 };

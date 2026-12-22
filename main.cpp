@@ -1,15 +1,30 @@
 
 #include <iostream>
+#include <chrono>
 #include "Transaction.cpp"
 #include "LinkedList.cpp"
 #include "DatasetGenerator.cpp"
+#include "BST.cpp"
+#include "AVLTree.cpp"
 
 using namespace std;
 
 int main()
 {
     LinkedList list;
+    LinkedList originalList;
     LinkedList secondList;
+
+    BST bst;
+    BST originalBST;
+    BST secondBST;
+
+    AVLTree avl;
+    AVLTree originalAVL;
+    AVLTree secondAVL;
+
+    bool originalLoaded = false;
+    bool secondLoaded = false;
 
     int choice;
     int searchID;
@@ -30,6 +45,10 @@ int main()
         cout << "\n7. Load Original Dataset";
         cout << "\n8. Load Second Dataset";
         cout << "\n9. Detect Duplicates using Linked List";
+        cout << "\n10. Insert Transaction into BST";
+        cout << "\n11. Search Transaction in BST";
+        cout << "\n12. Detect Duplicates using BST";
+        cout << "\n13. Detect Duplicates using AVL Tree";
         cout << "\n0. Exit";
         cout << "\nEnter choice: ";
 
@@ -40,16 +59,12 @@ int main()
         case 1:
             cout << "Enter Transaction ID: ";
             cin >> t.transactionID;
-
             cout << "Enter Customer ID: ";
             cin >> t.customerID;
-
             cout << "Enter Amount: ";
             cin >> t.amount;
-
             cout << "Enter Status: ";
             cin >> t.status;
-
             cout << "Enter Date: ";
             cin >> t.date;
 
@@ -84,37 +99,173 @@ int main()
             break;
 
         case 5:
-            generateDataset("../datasets/transactions.csv", 100000);
+            if (originalLoaded)
+                cout << "\nRestart the program before regenerating the loaded dataset.";
+            else
+                generateDataset("../datasets/transactions.csv", 100000);
             break;
 
         case 6:
-            generateSecondDataset("../datasets/transactions2.csv", 100000);
+            if (secondLoaded)
+                cout << "\nRestart the program before regenerating the loaded dataset.";
+            else
+                generateSecondDataset("../datasets/transactions2.csv", 100000);
             break;
 
         case 7:
-    if (list.search(100001))
-        cout << "\nOriginal dataset may already be loaded.";
-    else
-        loadDataset("../datasets/transactions.csv", list);
-    break;
+            if (originalLoaded)
+            {
+                cout << "\nOriginal dataset is already loaded.";
+            }
+            else
+            {
+                int listCount = loadDataset("../datasets/transactions.csv", originalList);
 
-case 8:
-    if (secondList.search(100001))
-        cout << "\nSecond dataset may already be loaded.";
-    else
-        loadDataset("../datasets/transactions2.csv", secondList);
-    break;
-     case 9:
-{
-    cout << "\nChecking for duplicate transactions...";
+                if (listCount >= 0)
+                {
+                    int bstCount = loadDataset("../datasets/transactions.csv", originalBST);
 
-    int duplicates = list.detectDuplicates(secondList);
+                    if (bstCount >= 0)
+                    {
+                        int avlCount = loadDataset("../datasets/transactions.csv", originalAVL);
 
-    cout << "\n\nTotal duplicate transactions found: "
-         << duplicates;
+                        if (avlCount >= 0)
+                        {
+                            originalLoaded = true;
+                            cout << "\nOriginal dataset loaded into all three structures.";
+                        }
+                    }
+                }
+            }
+            break;
 
-    break;
-}
+        case 8:
+            if (secondLoaded)
+            {
+                cout << "\nSecond dataset is already loaded.";
+            }
+            else
+            {
+                int listCount = loadDataset("../datasets/transactions2.csv", secondList);
+
+                if (listCount >= 0)
+                {
+                    int bstCount = loadDataset("../datasets/transactions2.csv", secondBST);
+
+                    if (bstCount >= 0)
+                    {
+                        int avlCount = loadDataset("../datasets/transactions2.csv", secondAVL);
+
+                        if (avlCount >= 0)
+                        {
+                            secondLoaded = true;
+                            cout << "\nSecond dataset loaded into all three structures.";
+                        }
+                    }
+                }
+            }
+            break;
+
+        case 9:
+        {
+            if (!originalLoaded || !secondLoaded)
+            {
+                cout << "\nPlease load both datasets first.";
+                break;
+            }
+
+            cout << "\nChecking for duplicate transactions using Linked List...";
+
+            auto start = chrono::high_resolution_clock::now();
+
+            int duplicates = originalList.detectDuplicates(secondList);
+
+            auto end = chrono::high_resolution_clock::now();
+
+            double timeTaken = chrono::duration<double, milli>(end - start).count();
+
+            cout << "\n\nTotal duplicate transactions found: " << duplicates;
+            cout << "\nDetection time: " << timeTaken << " ms";
+
+            break;
+        }
+
+        case 10:
+            cout << "Enter Transaction ID: ";
+            cin >> t.transactionID;
+            cout << "Enter Customer ID: ";
+            cin >> t.customerID;
+            cout << "Enter Amount: ";
+            cin >> t.amount;
+            cout << "Enter Status: ";
+            cin >> t.status;
+            cout << "Enter Date: ";
+            cin >> t.date;
+
+            if (bst.insert(t))
+                cout << "\nTransaction inserted into BST.";
+            else
+                cout << "\nDuplicate transaction ID!";
+            break;
+
+        case 11:
+            cout << "Enter Transaction ID to search: ";
+            cin >> searchID;
+
+            if (bst.search(searchID))
+                cout << "\nTransaction found in BST.";
+            else
+                cout << "\nTransaction not found in BST.";
+            break;
+
+        case 12:
+        {
+            if (!originalLoaded || !secondLoaded)
+            {
+                cout << "\nPlease load both datasets first.";
+                break;
+            }
+
+            cout << "\nChecking for duplicate transactions using BST...";
+
+            auto start = chrono::high_resolution_clock::now();
+
+            int duplicates = originalBST.detectDuplicates(secondBST);
+
+            auto end = chrono::high_resolution_clock::now();
+
+            double timeTaken = chrono::duration<double, milli>(end - start).count();
+
+            cout << "\n\nTotal duplicate transactions found: " << duplicates;
+            cout << "\nDetection time: " << timeTaken << " ms";
+
+            break;
+        }
+
+        case 13:
+        {
+            if (!originalLoaded || !secondLoaded)
+            {
+                cout << "\nPlease load both datasets first.";
+                break;
+            }
+
+            cout << "\nChecking for duplicate transactions using AVL Tree...";
+
+            auto start = chrono::high_resolution_clock::now();
+
+            int duplicates = originalAVL.detectDuplicates(secondAVL);
+
+            auto end = chrono::high_resolution_clock::now();
+
+            double timeTaken = chrono::duration<double, milli>(end - start).count();
+
+            cout << "\n\nTotal duplicate transactions found: " << duplicates;
+            cout << "\nDetection time: " << timeTaken << " ms";
+
+            break;
+        }
+
         case 0:
             cout << "\nExiting system...";
             break;
