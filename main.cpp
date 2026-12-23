@@ -102,14 +102,14 @@ int main()
             if (originalLoaded)
                 cout << "\nRestart the program before regenerating the loaded dataset.";
             else
-                generateDataset("../datasets/transactions.csv", 100000);
+                generateDataset("../datasets/transactions.csv");
             break;
 
         case 6:
             if (secondLoaded)
                 cout << "\nRestart the program before regenerating the loaded dataset.";
             else
-                generateSecondDataset("../datasets/transactions2.csv", 100000);
+                generateSecondDataset("../datasets/transactions2.csv");
             break;
 
         case 7:

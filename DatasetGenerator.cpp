@@ -40,8 +40,19 @@ bool confirmOverwrite(string filename)
     return choice == 1;
 }
 
-void generateDataset(string filename, int totalRecords)
+void generateDataset(string filename)
 {
+    int totalRecords;
+
+    cout << "\nEnter number of records to generate: ";
+    cin >> totalRecords;
+
+    if (totalRecords <= 0)
+    {
+        cout << "\nInvalid number of records.";
+        return;
+    }
+
     if (!confirmOverwrite(filename))
     {
         cout << "\nDataset generation cancelled.";
@@ -83,8 +94,19 @@ void generateDataset(string filename, int totalRecords)
     cout << "\nTotal records: " << totalRecords;
 }
 
-void generateSecondDataset(string filename, int totalRecords)
+void generateSecondDataset(string filename)
 {
+    int totalRecords;
+
+    cout << "\nEnter number of records to generate: ";
+    cin >> totalRecords;
+
+    if (totalRecords <= 0)
+    {
+        cout << "\nInvalid number of records.";
+        return;
+    }
+
     if (!confirmOverwrite(filename))
     {
         cout << "\nSecond dataset generation cancelled.";

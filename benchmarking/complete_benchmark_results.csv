@@ -1,0 +1,5 @@
+dataset_size,duplicates_found,linked_list_detection_ms,bst_detection_ms,avl_detection_ms,original_linked_list_load_ms,original_bst_insertion_ms,original_avl_insertion_ms,second_linked_list_load_ms,second_bst_insertion_ms,second_avl_insertion_ms
+10000,5000,622.156,2.4851,2.8829,25.8615,29.5639,39.642,32.1072,14.91,14.6838
+25000,12500,4233.77,8.9896,7.6592,62.1333,103.276,82.7386,132.477,98.4016,40.7436
+50000,25000,29675.0,17.0113,18.1775,136.235,76.3464,94.5047,203.967,76.8807,103.63
+100000,50000,701618.0,245.41,154.572,296.997,248.414,258.285,285.578,305.087,296.194
